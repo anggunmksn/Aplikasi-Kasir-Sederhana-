@@ -1,0 +1,150 @@
+while True:
+  total = []
+
+  print(32*'-')
+  print(7*'-','Toko Sepatu UBSI',7*'-')
+  print(32*'-')
+  print(' No |  Merk  | Ukuran |  Harga  ')
+  print(32*'-')
+  print(' 1  |  Nike  |   40   |  675000 ')
+  print('    |  Nike  |   41   |  700000 ')
+  print('    |  Nike  |   42   |  725000 ')
+  print('    |  Nike  |   43   |  750000 ')
+  print('    |  Nike  |   44   |  800000 ')
+  print(' 2  | Adidas |   40   |  550000 ')
+  print('    | Adidas |   41   |  600000 ')
+  print('    | Adidas |   42   |  630000 ')
+  print('    | Adidas |   43   |  650000 ')
+  print('    | Adidas |   44   |  700000 ')
+  print(' 3  |  Vans  |   40   |  350000 ')
+  print('    |  Vans  |   41   |  400000 ')
+  print('    |  Vans  |   42   |  425000 ')
+  print('    |  Vans  |   43   |  450000 ')
+  print('    |  Vans  |   44   |  500000 ')
+  print(32*'-')
+
+  def daftar_sepatu():
+    merk = int(input('Masukkan Angka Merk Sepatu: '))
+    if merk == 1:
+        print('Merk Sepatu: Nike')
+        ukuran = input('Masukkan Ukuran Sepatu: ')
+        if ukuran == '44':
+            harga = 800000
+            jumlah1 = int(input("Masukkan jumlah barang : "))
+            total1 = harga * jumlah1
+        elif ukuran == '43':
+            harga = 750000
+            jumlah1 = int(input("Masukkan jumlah barang : "))
+            total1 = harga * jumlah1
+        elif ukuran == '42':
+            harga = 725000
+            jumlah1 = int(input("Masukkan jumlah barang : "))
+            total1 = harga * jumlah1
+        elif ukuran == '41':
+            harga = 700000
+            jumlah1 = int(input("Masukkan jumlah barang : "))
+            total1 = harga * jumlah1
+        elif ukuran == '40':
+            harga = 675000
+            jumlah1 = int(input("Masukkan jumlah barang : "))
+            total1 = harga * jumlah1
+        else:
+            print('Tidak Ditemukan')
+            quit()
+        total.append(total1)
+    elif merk == 2:
+        print('Merk Sepatu: Adidas')
+        ukuran = input('Masukkan Ukuran Sepatu: ')
+        if ukuran == '44':
+            harga = 700000
+            jumlah2 = int(input("Masukkan jumlah barang : "))
+            total2 = harga * jumlah2
+        elif ukuran == '43':
+            harga = 650000
+            jumlah2 = int(input("Masukkan jumlah barang : "))
+            total2 = harga * jumlah2
+        elif ukuran == '42':
+            harga = 630000
+            jumlah2 = int(input("Masukkan jumlah barang : "))
+            total2 = harga * jumlah2
+        elif ukuran == '41':
+            harga = 600000
+            jumlah2 = int(input("Masukkan jumlah barang : "))
+            total2 = harga * jumlah2
+        elif ukuran == '40':
+            harga = 550000
+            jumlah2 = int(input("Masukkan jumlah barang : "))
+            total2 = harga * jumlah2
+        else:
+            print('Tidak Ditemukan')
+            quit()
+        total.append(total2)
+    elif merk == 3:
+        print('Merk Sepatu: Vans')
+        ukuran = input('Masukkan Ukuran Sepatu: ')
+        if ukuran == '44':
+            harga = 500000
+            jumlah3 = int(input("Masukkan jumlah barang : "))
+            total3 = harga * jumlah3
+        elif ukuran == '43':
+            harga = 450000
+            jumlah3 = int(input("Masukkan jumlah barang : "))
+            total3 = harga * jumlah3
+        elif ukuran == '42':
+            harga = 425000
+            jumlah3 = int(input("Masukkan jumlah barang : "))
+            total3 = harga * jumlah3
+        elif ukuran == '41':
+            harga = 400000
+            jumlah3 = int(input("Masukkan jumlah barang : "))
+            total3 = harga * jumlah3
+        elif ukuran == '40':
+            harga = 350000
+            jumlah3 = int(input("Masukkan jumlah barang : "))
+            total3 = harga * jumlah3
+        else:
+            print('Tidak Ditemukan')
+            quit()
+        total.append(total3)
+    else:
+        print('Tidak Ditemukan')
+        quit()
+    tanya()
+
+  def tanya():
+    print('-'*32)
+    tanya = input('Ingin tambah barang? [y = Ya/t = Tidak] : ')
+    print('-'*32)
+    if tanya == "y":
+        daftar_sepatu()
+    elif tanya == "t":
+        akhir()
+    else:
+        print("Opss anda salah memasukan perintah tolong isi kembali")    
+
+  def akhir():
+    print("SubTotal         : ", sum(total))
+    diskon = 0
+    a = sum(total)
+    if a > 1000000:
+        diskon = a * 0.2
+    elif a > 800000:
+        diskon = a * 0.1
+    else:
+        diskon = 0
+    print("Potongan Harga   : ", diskon)
+    totalakhir = a - diskon
+    print("Total            : ", totalakhir)
+    print("-"*32)
+    bayar = int(input("Bayar            :  "))
+    kembalian = bayar - totalakhir
+    print("Kembalian        : ", kembalian)
+    print("-"*32)
+    print("          Terima Kasih         ")
+    print("-"*32)
+  daftar_sepatu()
+
+  lanjut = input("\nLanjut belanja? [y/t]: ")
+  if lanjut.lower() == 't':
+    print("")
+    break
